@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Layout Responsivo</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #222;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .sidebar {
+      width: 25%;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    .content {
+      width: 75%;
+      background: #eaeaea;
+      padding: 20px;
+    }
+
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* 📱 CELULAR */
+    @media (max-width: 600px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar,
+      .content {
+        width: 100%;
+      }
+    }
+
+    /* 📲 TABLET */
+    @media (min-width: 601px) and (max-width: 900px) {
+      .sidebar {
+        width: 35%;
+      }
+
+      .content {
+        width: 65%;
+      }
+    }
+
+    /* 💻 DESKTOP */
+    @media (min-width: 901px) {
+      .sidebar {
+        width: 25%;
+      }
+
+      .content {
+        width: 75%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Layout Responsivo</h1>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>Menu</h3>
+      <p>Links e informações</p>
+    </aside>
+
+    <main class="content">
+      <h2>Conteúdo Principal</h2>
+      <p>Este layout se adapta a diferentes tamanhos de tela.</p>
+    </main>
+  </div>
+
+  <footer>
+    <p>Rodapé do site</p>
+  </footer>
+
+</body>
+</html>

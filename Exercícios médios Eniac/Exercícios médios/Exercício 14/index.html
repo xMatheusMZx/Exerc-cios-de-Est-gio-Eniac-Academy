@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu Dropdown Simples</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+
+    .dropdown {
+      position: relative;
+      width: 200px;
+    }
+
+    .dropdown button {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .dropdown ul {
+      display: none;
+      position: absolute;
+      top: 45px;
+      left: 0;
+      width: 100%;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      background: #f2f2f2;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .dropdown ul li a {
+      display: block;
+      padding: 10px;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .dropdown ul li a:hover {
+      background: #ddd;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Menu Dropdown</h1>
+
+  <div class="dropdown">
+    <button onclick="toggleMenu()">Abrir Menu</button>
+
+    <ul id="menu">
+      <li><a href="#">Opção 1</a></li>
+      <li><a href="#">Opção 2</a></li>
+      <li><a href="#">Opção 3</a></li>
+    </ul>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("menu");
+
+      if (menu.style.display === "block") {
+        menu.style.display = "none";
+      } else {
+        menu.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
+

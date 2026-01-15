@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Previsão do Tempo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #007bff;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .resultado {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🌤️ Previsão do Tempo</h2>
+
+    <input type="text" id="cidade" placeholder="Digite a cidade">
+    <button onclick="buscarTempo()">Buscar</button>
+
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+    async function buscarTempo() {
+        const cidade = document.getElementById("cidade").value;
+        const resultado = document.getElementById("resultado");
+
+        if (!cidade) {
+            resultado.innerText = "Digite o nome de uma cidade.";
+            return;
+        }
+
+        try {
+            // 1️⃣ Buscar latitude e longitude da cidade
+            const geo = await fetch(
+                `https://geocoding-api.open-meteo.com/v1/search?name=${cidade}&count=1&language=pt`
+            );
+            const geoData = await geo.json();
+
+            if (!geoData.results) {
+                resultado.innerText = "Cidade não encontrada.";
+                return;
+            }
+
+            const { latitude, longitude, name } = geoData.results[0];
+
+            // 2️⃣ Buscar dados do clima
+            const clima = await fetch(
+                `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`
+            );
+            const climaData = await clima.json();
+
+            const temp = climaData.current_weather.temperature;
+            const vento = climaData.current_weather.windspeed;
+
+            resultado.innerHTML = `
+                📍 ${name}<br>
+                🌡️ Temperatura: ${temp}°C<br>
+                🌬️ Vento: ${vento} km/h
+            `;
+        } catch (erro) {
+            resultado.innerText = "Erro ao buscar dados do clima.";
+        }
+    }
+</script>
+
+</body>
+</html>

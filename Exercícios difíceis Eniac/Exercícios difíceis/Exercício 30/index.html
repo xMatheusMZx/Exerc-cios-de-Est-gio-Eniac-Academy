@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini E-commerce</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+    }
+
+    .produtos, .carrinho {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      width: 50%;
+    }
+
+    .produto {
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+    }
+
+    .produto button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .total {
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🛒 Mini E-commerce</h1>
+
+  <div class="container">
+
+    <!-- PRODUTOS -->
+    <div class="produtos">
+      <h2>Produtos</h2>
+
+      <div class="produto">
+        <p><strong>Camiseta</strong></p>
+        <p>Preço: R$ 50,00</p>
+        <button onclick="adicionarCarrinho('Camiseta', 50)">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <p><strong>Calça Jeans</strong></p>
+        <p>Preço: R$ 120,00</p>
+        <button onclick="adicionarCarrinho('Calça Jeans', 120)">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <p><strong>Tênis</strong></p>
+        <p>Preço: R$ 200,00</p>
+        <button onclick="adicionarCarrinho('Tênis', 200)">Adicionar</button>
+      </div>
+    </div>
+
+    <!-- CARRINHO -->
+    <div class="carrinho">
+      <h2>Carrinho</h2>
+      <ul id="listaCarrinho"></ul>
+      <p class="total">Total: R$ <span id="total">0</span></p>
+    </div>
+
+  </div>
+
+  <script>
+    let total = 0;
+
+    function adicionarCarrinho(nome, preco) {
+      const lista = document.getElementById("listaCarrinho");
+      const item = document.createElement("li");
+
+      item.textContent = `${nome} - R$ ${preco.toFixed(2)}`;
+      lista.appendChild(item);
+
+      total += preco;
+      document.getElementById("total").textContent = total.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>

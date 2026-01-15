@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>LocalStorage - Salvar e Recuperar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .resultado {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3>Salvar dados</h3>
+
+    <input type="text" id="nome" placeholder="Digite seu nome">
+    <input type="number" id="idade" placeholder="Digite sua idade">
+
+    <button onclick="salvarDados()">Salvar</button>
+
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+    // Recupera dados ao carregar a página
+    window.onload = function () {
+        const nome = localStorage.getItem("nome");
+        const idade = localStorage.getItem("idade");
+
+        if (nome && idade) {
+            document.getElementById("nome").value = nome;
+            document.getElementById("idade").value = idade;
+            document.getElementById("resultado").innerText =
+                `Nome: ${nome} | Idade: ${idade}`;
+        }
+    }
+
+    function salvarDados() {
+        const nome = document.getElementById("nome").value;
+        const idade = document.getElementById("idade").value;
+
+        localStorage.setItem("nome", nome);
+        localStorage.setItem("idade", idade);
+
+        document.getElementById("resultado").innerText =
+            `Nome: ${nome} | Idade: ${idade}`;
+    }
+</script>
+
+</body>
+</html>

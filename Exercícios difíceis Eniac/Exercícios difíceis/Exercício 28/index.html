@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login com Bloqueio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #222;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background: #333;
+            padding: 25px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.6);
+        }
+
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #28a745;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        .erro {
+            color: #ff4d4d;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+
+    <input type="text" id="usuario" placeholder="Usuário">
+    <input type="password" id="senha" placeholder="Senha">
+
+    <button id="btnLogin" onclick="login()">Entrar</button>
+
+    <div class="erro" id="mensagem"></div>
+</div>
+
+<script>
+    const USUARIO_CORRETO = "admin";
+    const SENHA_CORRETA = "1234";
+
+    let tentativas = localStorage.getItem("tentativas")
+        ? parseInt(localStorage.getItem("tentativas"))
+        : 0;
+
+    const bloqueado = localStorage.getItem("bloqueado");
+
+    if (bloqueado === "true") {
+        bloquearSistema();
+    }
+
+    function login() {
+        const usuario = document.getElementById("usuario").value;
+        const senha = document.getElementById("senha").value;
+        const mensagem = document.getElementById("mensagem");
+
+        if (usuario === USUARIO_CORRETO && senha === SENHA_CORRETA) {
+            mensagem.style.color = "#28a745";
+            mensagem.innerText = "Login realizado com sucesso!";
+            localStorage.removeItem("tentativas");
+            localStorage.removeItem("bloqueado");
+        } else {
+            tentativas++;
+            localStorage.setItem("tentativas", tentativas);
+            mensagem.innerText = `Usuário ou senha incorretos. Tentativas: ${tentativas}/3`;
+
+            if (tentativas >= 3) {
+                localStorage.setItem("bloqueado", "true");
+                bloquearSistema();
+            }
+        }
+    }
+
+    function bloquearSistema() {
+        document.getElementById("btnLogin").disabled = true;
+        document.getElementById("mensagem").innerText =
+            "Acesso bloqueado após 3 tentativas incorretas.";
+    }
+</script>
+
+</body>
+</html>
